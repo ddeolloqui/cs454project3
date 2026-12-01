@@ -7,4 +7,4 @@ crash.*.log
 *.tfvars
 !*.tfvars.example
 .env
-.DS_Stor
+.DS_Store
