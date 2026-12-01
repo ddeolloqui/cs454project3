@@ -1,0 +1,20 @@
+# Tool versions
+$ terraform version
+Terraform v1.9.8
+on linux_amd64
++ provider registry.terraform.io/kreuzwerker/docker v4.6.0
+
+Your version of Terraform is out of date! The latest version
+is 1.17.2. You can update by downloading from https://www.terraform.io/downloads.html
+
+$ docker version --format 'Docker client {{.Client.Version}} / server {{.Server.Version}}'
+Docker client 29.8.0 / server 29.8.0
+
+# Build the unchanged Exercise 03 app image (prerequisite, outside Terraform)
+$ docker build -q -t cs454-project3-api:1.0 ./app
+sha256:c6f6e04853b21dfa16893814cbc7452a40b99bf9bed8359c0196c457859f7bf9
+
+$ docker image ls cs454-project3-api:1.0
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+cs454-project3-api:1.0   c6f6e04853b2        193MB         48.4MB        
+

@@ -1,0 +1,9 @@
+# Example (nonsecret) inputs. Copy to terraform.tfvars and edit:
+#   cp terraform.tfvars.example terraform.tfvars
+# terraform.tfvars is git-ignored.
+
+# Host port for the HTTP API (unprivileged, 1024-65535). Change this for the Part B test.
+host_port = 8080
+
+# Label used in resource names, e.g. cs454-dev-api, cs454-dev-redis.
+environment = "dev"

@@ -1,0 +1,9 @@
+# Resources Terraform believes it owns
+$ terraform state list
+data.docker_image.api
+docker_container.api
+docker_container.redis
+docker_image.redis
+docker_network.private
+docker_volume.redis_data
+

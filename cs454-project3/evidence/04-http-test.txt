@@ -1,0 +1,48 @@
+# Three requests: redisCount increments and redisError is null, so the API talks to Redis
+$ curl -s http://localhost:8080/
+{
+  "service": "cs454-dev-api",
+  "hostname": "3078a3eb1040",
+  "pid": 1,
+  "localCount": 2,
+  "redisCount": 2,
+  "redisHost": "cs454-dev-redis",
+  "redisError": null,
+  "path": "/",
+  "timestamp": "2026-12-01T03:34:09.951Z"
+}
+$ curl -s http://localhost:8080/
+{
+  "service": "cs454-dev-api",
+  "hostname": "3078a3eb1040",
+  "pid": 1,
+  "localCount": 3,
+  "redisCount": 3,
+  "redisHost": "cs454-dev-redis",
+  "redisError": null,
+  "path": "/",
+  "timestamp": "2026-12-01T03:34:10.076Z"
+}
+$ curl -s http://localhost:8080/
+{
+  "service": "cs454-dev-api",
+  "hostname": "3078a3eb1040",
+  "pid": 1,
+  "localCount": 4,
+  "redisCount": 4,
+  "redisHost": "cs454-dev-redis",
+  "redisError": null,
+  "path": "/",
+  "timestamp": "2026-12-01T03:34:10.191Z"
+}
+# Only the API publishes a host port. Redis has no host binding:
+$ docker ps --filter name=cs454-dev --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}'
+NAMES             IMAGE          PORTS
+cs454-dev-api     c6f6e04853b2   127.0.0.1:8080->3000/tcp
+cs454-dev-redis   7f7d30b7fdd0   6379/tcp
+
+$ docker port cs454-dev-redis || true
+
+$ echo "redis published ports: [$(docker port cs454-dev-redis)] (empty = not published)"
+redis published ports: [] (empty = not published)
+

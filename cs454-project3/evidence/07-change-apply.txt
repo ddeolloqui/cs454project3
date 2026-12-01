@@ -1,0 +1,39 @@
+$ terraform apply -no-color change.tfplan
+docker_container.api: Destroying... [id=3078a3eb1040d0f786e1fda76a1afb774560b48ed57b145622b373f8da5179c1]
+docker_container.api: Destruction complete after 0s
+docker_container.api: Creating...
+docker_container.api: Creation complete after 1s [id=2f6c8558d6e70d7315fca2019ea968d089a2d26655e49e2e95a8b3582a6e02d8]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+api_container_name = "cs454-dev-api"
+api_url = "http://localhost:8081"
+network_name = "cs454-dev-net"
+redis_container_name = "cs454-dev-redis"
+redis_volume_name = "cs454-dev-redis-data"
+
+$ terraform output -no-color api_url
+"http://localhost:8081"
+
+$ curl -s http://localhost:8081/
+{
+  "service": "cs454-dev-api",
+  "hostname": "2f6c8558d6e7",
+  "pid": 1,
+  "localCount": 2,
+  "redisCount": 6,
+  "redisHost": "cs454-dev-redis",
+  "redisError": null,
+  "path": "/",
+  "timestamp": "2026-12-01T03:34:20.574Z"
+}
+$ curl -s --max-time 3 http://localhost:8080/ || echo 'old port 8080 no longer answers (expected)'
+old port 8080 no longer answers (expected)
+
+$ docker ps --filter name=cs454-dev --format 'table {{.Names}}\t{{.ID}}\t{{.Ports}}'
+NAMES             CONTAINER ID   PORTS
+cs454-dev-api     2f6c8558d6e7   127.0.0.1:8081->3000/tcp
+cs454-dev-redis   9f13c82f86e2   6379/tcp
+
