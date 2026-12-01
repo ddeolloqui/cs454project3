@@ -8,6 +8,11 @@ const redisHost = process.env.REDIS_HOST || 'redis';
 const redisPort = Number(process.env.REDIS_PORT || 6379);
 let localCount = 0;
 
+// Minimal Redis client, hand-rolled so this image needs no npm dependencies.
+// Redis accepts plain-text "inline commands", so this sends exactly what you
+// would type into redis-cli. Real applications use a client library instead
+// (see the redis package on npm) -- the point of this exercise is service
+// discovery and lifecycle, not the Redis wire protocol.
 function redisCommand(command) {
   return new Promise((resolve, reject) => {
     console.log("Connecting to " + redisHost + ":" + redisPort);
@@ -18,6 +23,9 @@ function redisCommand(command) {
     socket.on('connect', () => socket.write(command + '\r\n'));
     socket.on('data', chunk => {
       data += chunk.toString();
+      // Redis keeps the connection open for more commands, so there is no
+      // 'end' event to wait for. One command means one reply line: as soon as
+      // we see its CRLF terminator we have the whole answer and can hang up.
       if (data.includes('\r\n')) {
         socket.end();
         resolve(data.trim());
@@ -28,6 +36,8 @@ function redisCommand(command) {
   });
 }
 
+// INCR returns a RESP integer, e.g. ":5". Decoding that is this layer's job,
+// not the request handler's -- callers just get a number back.
 async function redisIncr(key) {
   const reply = await redisCommand(`INCR ${key}`);
   const match = reply.match(/^:(\d+)/);
