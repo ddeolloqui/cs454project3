@@ -69,4 +69,3 @@ Compose is quick for running containers locally but keeps no state. Terraform ha
 ## Sources
 - UAH CS 454 Exercise 03, Exercise 06, project-3-starter
 - Terraform and Docker provider documentation
-- I used Claude (Anthropic) to help write the Terraform files, script, and README. I ran everything myself.
